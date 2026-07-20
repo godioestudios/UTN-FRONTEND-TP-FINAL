@@ -10,8 +10,7 @@ const WhatsappSidebar = () => {
       <header className="whatsapp-sidebar__header">
         <div className="whatsapp-brand">
           <span className="whatsapp-brand__badge" />
-          
-          <h1>WhatsApp</h1>
+          <Link className="whats_home" to="/Home"><h1>WhatsApp</h1></Link>
         </div>
       </header>
 
@@ -25,7 +24,7 @@ const WhatsappSidebar = () => {
 
       <div className="whatsapp-contacts">
         {contacts.map((contact) => (
-          <Link
+          <Link className="contac_rend"
             to={`/contact/${contact.id}`}
             key={contact.id}
             style={{ textDecoration: "none", color: "inherit" }}

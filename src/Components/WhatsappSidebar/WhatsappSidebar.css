@@ -28,6 +28,19 @@
     box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.16);
 }
 
+.whats_home{
+    text-decoration: none;
+    background: none;        
+    border: none;            
+    padding: 0;              
+    margin: 0;               
+    font: inherit;           
+    color: inherit;          
+    cursor: pointer;         
+    text-align: left;        
+}
+
+
 .whatsapp-brand h1 {
     font-size: 1.4rem;
     margin: 0;
@@ -59,6 +72,11 @@
     flex: 1;
     overflow-y: auto;
     padding-right: 4px;
+}
+
+.contac_rend{
+    text-decoration: none;
+    color: inherit
 }
 
 .whatsapp-contact-card {
