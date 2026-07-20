@@ -1,0 +1,26 @@
+:root {
+    color-scheme: light;
+    --whatsapp-green: #075e54;
+    --whatsapp-green-light: #128c7e;
+    --whatsapp-background: #e5ddd5;
+    --surface: #ffffff;
+    --surface-strong: #f8f9fa;
+    --text-primary: #202c33;
+    --text-secondary: #54656f;
+    --border: #dfe6e9;
+}
+
+.whatsapp-shell {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    width: 100%;
+    min-height: 100vh;
+    background: var(--surface-strong);
+}
+
+@media (max-width: 860px) {
+    .whatsapp-shell {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+}

@@ -1,8 +1,7 @@
 import React, { useContext } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link } from 'react-router-dom'
 import WhatsappSidebar from '../../Components/WhatsappSidebar/WhatsappSidebar'
 import Messages from '../../Components/Messages/Messages'
-import { ThemeContext } from '../../Context/ThemeContext'
 import { ContactContext } from '../../Context/ContactContext'
 
 const ContactChatScreen = () => {

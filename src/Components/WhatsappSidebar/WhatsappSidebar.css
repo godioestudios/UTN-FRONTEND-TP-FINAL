@@ -1,0 +1,136 @@
+.whatsapp-sidebar {
+    display: flex;
+    flex-direction: column;
+    background: #f0f2f5;
+    padding: 20px;
+    border-right: 1px solid var(--border);
+}
+
+.whatsapp-sidebar__header {
+    padding: 18px 18px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #0d6d56, #075e54);
+    color: white;
+    margin-bottom: 18px;
+}
+
+.whatsapp-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.whatsapp-brand__badge {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #25d366;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.16);
+}
+
+.whatsapp-brand h1 {
+    font-size: 1.4rem;
+    margin: 0;
+    letter-spacing: 0.04em;
+}
+
+.whatsapp-sidebar__search {
+    margin-bottom: 18px;
+}
+
+.whatsapp-sidebar__search input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid #cfd8dc;
+    background: #ffffff;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    outline: none;
+}
+
+.whatsapp-sidebar__search input::placeholder {
+    color: #7a8f99;
+}
+
+.whatsapp-contacts {
+    display: grid;
+    gap: 12px;
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.whatsapp-contact-card {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 14px 16px;
+    background: var(--surface);
+    border-radius: 16px;
+    border: 1px solid transparent;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.whatsapp-contact-card:hover {
+    border-color: rgba(9, 132, 108, 0.18);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.whatsapp-contact-card__avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #128c7e;
+    color: white;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
+}
+
+.whatsapp-contact-card__info {
+    display: grid;
+    gap: 4px;
+}
+
+.whatsapp-contact-card__info strong {
+    font-size: 1rem;
+}
+
+.whatsapp-contact-card__info span {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.whatsapp-add-button {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 14px;
+    background: var(--whatsapp-green-light);
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.whatsapp-add-button:hover {
+    background: #1ca87b;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 860px) {
+    .whatsapp-sidebar {
+        border-right: none;
+    }
+}
+
+@media (max-width: 520px) {
+    .whatsapp-sidebar {
+        padding: 16px;
+    }
+}

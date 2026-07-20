@@ -1,29 +1,53 @@
-import React, { useContext } from 'react'
-import { Link } from 'react-router'
-import { ContactContext } from '../../Context/ContactContext'
+import React, { useContext } from "react";
+import { Link } from "react-router-dom";
+import { ContactContext } from "../../Context/ContactContext";
+import './WhatsappSidebar.css'
 
 const WhatsappSidebar = () => {
-    const {contacts} = useContext(ContactContext)
-    return (
-        <aside>
-            <h2>Whatsapp</h2>
-            <div>
-                {
-                    contacts.map(
-                        (contact) => {
-                            return (
-                                <Link to={`/contact/${contact.id}`} key={contact.id}>
-                                    <h3>{contact.name}</h3>
-                                    <p>{contact.lastMessage}</p>
-                                    <hr />
-                                </Link>
-                            )
-                        }
-                    )
-                }
-            </div>
-        </aside>
-    )
-}
+  const { contacts } = useContext(ContactContext);
+  return (
+    <aside className="whatsapp-sidebar">
+      <header className="whatsapp-sidebar__header">
+        <div className="whatsapp-brand">
+          <span className="whatsapp-brand__badge" />
+          
+          <h1>WhatsApp</h1>
+        </div>
+      </header>
 
-export default WhatsappSidebar
+      <div className="whatsapp-sidebar__search">
+        <input
+          type="text"
+          placeholder="Buscar o comenzar un chat"
+          aria-label="Buscar contactos"
+        />
+      </div>
+
+      <div className="whatsapp-contacts">
+        {contacts.map((contact) => (
+          <Link
+            to={`/contact/${contact.id}`}
+            key={contact.id}
+            style={{ textDecoration: "none", color: "inherit" }}
+          >
+            <article className="whatsapp-contact-card">
+              <div className="whatsapp-contact-card__avatar">
+                {contact.name.charAt(0)}
+              </div>
+              <div className="whatsapp-contact-card__info">
+                <strong>{contact.name}</strong>
+                <span>{contact.lastMessage}</span>
+              </div>
+            </article>
+          </Link>
+        ))}
+      </div>
+
+      <button type="button" className="whatsapp-add-button">
+        Agregar contacto
+      </button>
+    </aside>
+  );
+};
+
+export default WhatsappSidebar;

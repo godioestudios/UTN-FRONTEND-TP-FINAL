@@ -12,7 +12,7 @@ function Messages() {
         event.preventDefault()
         createMessage(event.target.message.value, true)
 
-        //Resetea el form
+        
         event.target.reset()
     }
     return (
