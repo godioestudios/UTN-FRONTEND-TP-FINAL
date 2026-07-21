@@ -5,10 +5,11 @@ import Messages from './Components/Messages/Messages'
 import HomeScreen from './Screens/HomeScreen/HomeScreen'
 
 import { Route, Routes } from 'react-router-dom'
-import LoginScreen from './Screens/LoginScreen/LoginScreen'
+
 
 import ContactChatScreen from './Screens/ContactChatScreen/ContactChatScreen'
 import { ContactContextProvider } from './Context/ContactContext'
+import AddContactScreen from './Screens/AddContactScreen/AddContactScreen'
 
 
 function App() {
@@ -20,11 +21,10 @@ function App() {
             <Route path="/" element={<HomeScreen />} />
             <Route path='/home' element={<HomeScreen />} />
             <Route path='/contact/:contact_id' element={<ContactChatScreen />} />
+            <Route path='/contact/new' element={<AddContactScreen />} />
           </Route>
-          <Route path='/login' element={<LoginScreen />} />
         </Routes>
       </div>
-
   )
 }
 

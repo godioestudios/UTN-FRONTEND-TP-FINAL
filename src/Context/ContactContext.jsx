@@ -6,6 +6,7 @@ const server_contacts = [
     {
         id: 1,
         name: "Sofía Benítez",
+        photo: "https://i.pravatar.cc/150?u=sofia.benitez",
         lastMessage: "Nos vemos mañana!",
         messages: [
             {
@@ -33,6 +34,7 @@ const server_contacts = [
     {
         id: 2,
         name: "Mateo Espinoza",
+        photo: "https://i.pravatar.cc/150?u=mateo.espinoza",
         lastMessage: "Dale, gracias 🙏",
         messages: [
             {
@@ -60,6 +62,7 @@ const server_contacts = [
     {
         id: 3,
         name: "Elena Rostova",
+        photo: "https://i.pravatar.cc/150?u=elena.rostova",
         lastMessage: "Te mando el archivo",
         messages: [
             {
@@ -87,6 +90,7 @@ const server_contacts = [
     {
         id: 4,
         name: "Lucas Alarcón",
+        photo: "https://i.pravatar.cc/150?u=lucas.alarcon",
         lastMessage: "Jajaja sí",
         messages: [
             {
@@ -176,16 +180,21 @@ function ContactContextProvider() {
         )
     }
 
-    function createContact() {
+    function createContact({ name = "Nuevo contacto", photo } = {}) {
+        // compute next id robustly in case contacts were deleted
+        const nextId = contacts.length > 0 ? Math.max(...contacts.map(c => c.id)) + 1 : 1
         const new_contact = {
-            id: contacts.length + 1,
-            name: "Nuevo contacto",
+            id: nextId,
+            name: name,
+            photo: photo || `https://i.pravatar.cc/150?u=new_contact_${Date.now()}`,
             lastMessage: "",
             messages: []
         }
         setContacts(
             [...contacts, new_contact]
         )
+        // return the new id so callers can navigate to it immediately
+        return new_contact.id
     }
 
     function deleteContactById(contact_id) {
@@ -226,14 +235,7 @@ function ContactContextProvider() {
         )
     }
 
-    /* 
-    createContact
-
-    deleteContactById
-    updateContactById
-    updateMessageById
-    */
-
+    
 
 
     const provider_values = {
@@ -241,13 +243,11 @@ function ContactContextProvider() {
         contact_selected,
         deleteMessageById,
         createMessage,
-        deleteAllMessages
+        deleteAllMessages,
+        createContact
     }
     return (
         <ContactContext.Provider value={provider_values}>
-            {/* 
-            el outlet hace referencia a las subrutas
-            */}
             <Outlet />
         </ContactContext.Provider>
     )

@@ -9,18 +9,25 @@
     --text-secondary: #54656f;
     --border: #dfe6e9;
 }
-
 .whatsapp-shell {
-    display: grid;
-    grid-template-columns: 320px 1fr;
+    display: flex;
     width: 100%;
-    min-height: 100vh;
+    height: 100vh; 
     background: var(--surface-strong);
+    align-items: stretch; 
+    
 }
 
-@media (max-width: 860px) {
-    .whatsapp-shell {
-        grid-template-columns: 1fr;
-        min-height: auto;
-    }
+.div-left {
+    width: 320px;
+    min-width: 320px;
+    height: 100vh;
+    border-right: 1px solid var(--border, #d1d7db);
+}
+
+.div-right {
+    flex: 1;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
 }

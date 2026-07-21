@@ -2,6 +2,7 @@ import { useContext, useState } from "react"
 //import useMessages from "../../hooks/useMessages"
 import MessagesList from "./MessagesList"
 import { ContactContext } from "../../Context/ContactContext"
+import './Messages.css'
 
 function Messages() {
 
@@ -16,14 +17,15 @@ function Messages() {
         event.target.reset()
     }
     return (
-        <div>
-            <button onClick={deleteAllMessages}>Eliminar historial</button>
-            <h1>Mensajes:</h1>
+        <div className="chat-window">
+            <div className="chat-window__controls">
+                <button onClick={deleteAllMessages}>Eliminar historial</button>
+            </div>
+            <h1 className="chat-window__title">Mensajes:</h1>
             <MessagesList  />
 
-
-            <form onSubmit={handleCreateMessage}>
-                <label htmlFor="message">Envia un mensaje:</label>
+            <form className="chat-window__composer" onSubmit={handleCreateMessage}>
+                <label htmlFor="message" className="sr-only">Envia un mensaje:</label>
                 <textarea id="message" name="message" />
                 <button type="submit">Enviar</button>
             </form>

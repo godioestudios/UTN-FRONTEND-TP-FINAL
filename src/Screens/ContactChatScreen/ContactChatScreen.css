@@ -1,0 +1,25 @@
+.contact-chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: #efeae2; /* Fondo de chat estilo WhatsApp */
+}
+
+.chat-header {
+    padding: 15px 20px;
+    background-color: #f0f2f5;
+    border-bottom: 1px solid #d1d7db;
+}
+
+.chat-header h1 {
+    font-size: 16px;
+    margin: 0;
+    color: #111b21;
+}
+
+.chat-messages-wrapper {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
