@@ -1,25 +1,22 @@
-import { useContext } from "react"
+import React from "react"
 import WhatsappSidebar from "../../Components/WhatsappSidebar/WhatsappSidebar"
-import { ContactContext } from "../../Context/ContactContext"
-import './HomeScreen.css'
 import WhatsappChatPanel from "../../Components/WhatsappChatPanel/WhatsappChatPanel"
-import MessagesList from "../../Components/Messages/MessagesList"
+import './HomeScreen.css'
 
-function HomeScreen (){
-
+function HomeScreen () {
     return (
-        <div className="whatsapp-shell">
-            <div className="div-left">
-            <WhatsappSidebar/>
-            
-        </div>
-        <div className="div-right">
-            <WhatsappChatPanel/>
-        </div>
-
+        <div className="whatsapp-app-container">
+            <div className="whatsapp-top-stripe" />
+            <div className="whatsapp-shell">
+                <div className="div-left">
+                    <WhatsappSidebar />
+                </div>
+                <div className="div-right">
+                    <WhatsappChatPanel />
+                </div>
+            </div>
         </div>
     )
 }
 
 export default HomeScreen
-

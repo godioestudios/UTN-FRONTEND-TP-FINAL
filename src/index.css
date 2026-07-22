@@ -1,0 +1,111 @@
+:root {
+  /* WhatsApp Web Official Palette */
+  --wa-bg-app: #d1d7db;
+  --wa-header-green: #00a884;
+  --wa-bg-sidebar: #ffffff;
+  --wa-bg-header: #f0f2f5;
+  --wa-bg-search: #f0f2f5;
+  --wa-bg-search-input: #ffffff;
+  --wa-bg-chat: #efeae2;
+  --wa-bg-composer: #f0f2f5;
+  
+  --wa-bubble-me: #d9fdd3;
+  --wa-bubble-them: #ffffff;
+  --wa-bubble-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+  
+  --wa-text-primary: #111b21;
+  --wa-text-secondary: #667781;
+  --wa-text-muted: #8696a0;
+  --wa-text-link: #00a884;
+  --wa-text-white: #ffffff;
+  
+  --wa-border: #e9edef;
+  --wa-border-strong: #d1d7db;
+  
+  --wa-green: #00a884;
+  --wa-green-hover: #06cf9c;
+  --wa-green-dark: #075e54;
+  --wa-green-light: #25d366;
+  
+  --wa-hover-bg: #f5f6f6;
+  --wa-active-bg: #f0f2f5;
+
+  --wa-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Legacy variable mappings for backward compatibility */
+  --whatsapp-green: var(--wa-green-dark);
+  --whatsapp-green-light: var(--wa-green);
+  --whatsapp-background: var(--wa-bg-chat);
+  --surface: #ffffff;
+  --surface-strong: var(--wa-bg-header);
+  --text-primary: var(--wa-text-primary);
+  --text-secondary: var(--wa-text-secondary);
+  --border: var(--wa-border);
+}
+
+/* Universal Reset & Normalization */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: var(--wa-font-family);
+  background-color: var(--wa-bg-app);
+  color: var(--wa-text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* WhatsApp Web Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px !important;
+  height: 6px !important;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(11, 20, 26, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 20, 26, 0.35);
+}
+
+/* Element Normalization */
+input, button, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* Global utility classes */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

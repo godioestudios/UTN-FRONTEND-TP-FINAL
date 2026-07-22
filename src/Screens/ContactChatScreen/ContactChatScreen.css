@@ -1,25 +1,14 @@
-.contact-chat-container {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    background-color: #efeae2; /* Fondo de chat estilo WhatsApp */
+.whatsapp-back-link {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: var(--wa-green);
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
 }
 
-.chat-header {
-    padding: 15px 20px;
-    background-color: #f0f2f5;
-    border-bottom: 1px solid #d1d7db;
-}
-
-.chat-header h1 {
-    font-size: 16px;
-    margin: 0;
-    color: #111b21;
-}
-
-.chat-messages-wrapper {
-    flex: 1;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
+.whatsapp-back-link:hover {
+    background-color: var(--wa-green-hover);
 }
