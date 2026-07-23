@@ -13,6 +13,8 @@ function Messages() {
         deleteAllMessages,
         deleteContactById,
         updateContactById,
+        toggleFavorite,
+        toggleUnread,
         isTyping
     } = useContext(ContactContext);
 
@@ -98,7 +100,12 @@ function Messages() {
                         )}
                     </div>
                     <div className="chat-window__details">
-                        <h2 className="chat-window__name">{contact_selected.name}</h2>
+                        <div className="chat-window__name-row">
+                            <h2 className="chat-window__name">{contact_selected.name}</h2>
+                            {contact_selected.isFavorite && (
+                                <span className="header-favorite-star" title="Contacto favorito">★</span>
+                            )}
+                        </div>
                         <span className={`chat-window__status ${isTyping ? 'is-typing' : ''}`}>
                             {isTyping ? 'escribiendo...' : 'en línea'}
                         </span>
@@ -106,6 +113,15 @@ function Messages() {
                 </div>
 
                 <div className="chat-window__actions">
+                    <button
+                        className={`icon-btn ${contact_selected.isFavorite ? 'is-favorite-active' : ''}`}
+                        onClick={() => toggleFavorite(contact_selected.id)}
+                        title={contact_selected.isFavorite ? "Quitar de favoritos" : "Marcar como favorito"}
+                    >
+                        <span style={{ fontSize: '1.2rem', color: contact_selected.isFavorite ? '#f5c518' : 'inherit' }}>
+                            {contact_selected.isFavorite ? '★' : '☆'}
+                        </span>
+                    </button>
                     <button
                         className={`icon-btn ${showSearch ? 'is-active' : ''}`}
                         onClick={() => setShowSearch(!showSearch)}
@@ -124,6 +140,12 @@ function Messages() {
                         </button>
                         {showMenu && (
                             <div className="chat-window__dropdown">
+                                <button onClick={() => { toggleFavorite(contact_selected.id); setShowMenu(false); }}>
+                                    {contact_selected.isFavorite ? '⭐ Quitar de favoritos' : '⭐ Marcar como favorito'}
+                                </button>
+                                <button onClick={() => { toggleUnread(contact_selected.id); setShowMenu(false); }}>
+                                    📩 Marcar como no leído
+                                </button>
                                 <button onClick={handleOpenEditContact}>
                                     ✏️ Editar contacto
                                 </button>

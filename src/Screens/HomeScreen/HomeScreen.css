@@ -25,23 +25,16 @@
     display: flex;
     width: 100%;
     height: 100vh;
-    max-width: 1600px;
+    max-width: 1650px;
     background-color: #ffffff;
     box-shadow: 0 6px 18px rgba(11, 20, 26, 0.08);
     overflow: hidden;
 }
 
-@media (min-width: 1441px) {
-    .whatsapp-shell {
-        height: calc(100vh - 38px);
-        border-radius: 3px;
-    }
-}
-
 .div-left {
     width: 35%;
     min-width: 320px;
-    max-width: 450px;
+    max-width: 420px;
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -56,13 +49,79 @@
     min-width: 0;
 }
 
-@media (max-width: 768px) {
-    .div-left {
-        width: 100%;
-        min-width: 100%;
-        max-width: 100%;
+/* Medium Desktop Screens (1025px - 1440px) */
+@media (min-width: 1025px) and (max-width: 1440px) {
+    .whatsapp-shell {
+        height: calc(100vh - 38px);
+        max-width: 1380px;
+        border-radius: 3px;
     }
-    .div-right {
-        display: none;
+    .div-left {
+        width: 360px;
+        min-width: 340px;
     }
 }
+
+/* Large & Ultrawide Desktop Screens (1441px - 2000px+) */
+@media (min-width: 1441px) {
+    .whatsapp-shell {
+        height: calc(100vh - 38px);
+        max-width: 1650px;
+        border-radius: 4px;
+    }
+    .div-left {
+        width: 400px;
+        min-width: 360px;
+    }
+}
+
+/* Tablet Screens (769px - 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .whatsapp-shell {
+        height: 100vh;
+        border-radius: 0;
+    }
+    .div-left {
+        width: 320px;
+        min-width: 300px;
+    }
+}
+
+/* Mobile Screens (320px - 768px) */
+@media (max-width: 768px) {
+    .whatsapp-top-stripe {
+        display: none;
+    }
+
+    .whatsapp-shell {
+        height: 100vh;
+        width: 100vw;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    /* On Mobile Home Screen (no chat active) */
+    .whatsapp-shell:not(.is-chat-active) .div-left {
+        width: 100vw;
+        min-width: 100vw;
+        max-width: 100vw;
+        display: flex;
+    }
+
+    .whatsapp-shell:not(.is-chat-active) .div-right {
+        display: none;
+    }
+
+    /* On Mobile Chat Screen (chat active) */
+    .whatsapp-shell.is-chat-active .div-left {
+        display: none;
+    }
+
+    .whatsapp-shell.is-chat-active .div-right {
+        width: 100vw;
+        min-width: 100vw;
+        max-width: 100vw;
+        display: flex;
+    }
+}
+

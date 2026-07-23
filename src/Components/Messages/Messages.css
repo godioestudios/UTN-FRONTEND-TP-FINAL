@@ -64,11 +64,22 @@
     flex-direction: column;
 }
 
+.chat-window__name-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
 .chat-window__name {
     font-size: 16px;
     font-weight: 500;
     color: var(--wa-text-primary);
     margin: 0;
+}
+
+.header-favorite-star {
+    color: #f5c518;
+    font-size: 0.95rem;
 }
 
 .chat-window__status {
@@ -535,3 +546,35 @@
 .chat-window__send-btn:hover {
     background-color: var(--wa-green-hover);
 }
+
+/* Responsive adjustments for mobile screens (320px - 768px) */
+@media (max-width: 768px) {
+    .chat-window__body {
+        padding: 12px 10px;
+    }
+
+    .message {
+        max-width: 88%;
+    }
+
+    .messages-security-banner {
+        max-width: 95%;
+        font-size: 11.5px;
+        padding: 6px 10px;
+    }
+
+    .chat-window__composer {
+        padding: 8px 8px;
+        gap: 6px;
+    }
+
+    .chat-window__input {
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+
+    .emoji-picker-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+

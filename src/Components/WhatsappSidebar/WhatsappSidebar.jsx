@@ -4,18 +4,33 @@ import { ContactContext } from "../../Context/ContactContext";
 import './WhatsappSidebar.css';
 
 const WhatsappSidebar = () => {
-  const { contacts, isTyping } = useContext(ContactContext);
+  const { contacts, isTyping, toggleFavorite, toggleUnread } = useContext(ContactContext);
   const { contact_id } = useParams();
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
+  const [filterTab, setFilterTab] = useState("all"); // "all" | "unread" | "favorites"
 
   function handleAddContact() {
     navigate('/contact/new');
   }
 
-  const filteredContacts = contacts ? contacts.filter((c) =>
-    c.name.toLowerCase().includes(searchTerm.toLowerCase())
-  ) : [];
+  const unreadTotal = contacts ? contacts.reduce((acc, c) => acc + (c.unreadCount > 0 ? 1 : 0), 0) : 0;
+  const favoritesTotal = contacts ? contacts.filter(c => c.isFavorite).length : 0;
+
+  const filteredContacts = contacts ? contacts.filter((c) => {
+    const matchesSearch = c.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                          (c.lastMessage && c.lastMessage.toLowerCase().includes(searchTerm.toLowerCase()));
+    
+    if (!matchesSearch) return false;
+    
+    if (filterTab === "unread") {
+      return c.unreadCount > 0;
+    }
+    if (filterTab === "favorites") {
+      return c.isFavorite;
+    }
+    return true;
+  }) : [];
 
   return (
     <aside className="whatsapp-sidebar">
@@ -35,7 +50,7 @@ const WhatsappSidebar = () => {
               <path d="M19 11h-6V5a1 1 0 0 0-2 0v6H5a1 1 0 0 0 0 2h6v6a1 1 0 0 0 2 0v-6h6a1 1 0 0 0 0-2z"/>
             </svg>
           </button>
-          <button className="icon-btn" title="Menú">
+          <button className="icon-btn" title="Menú de opciones">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
               <path d="M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>
             </svg>
@@ -52,28 +67,52 @@ const WhatsappSidebar = () => {
           </svg>
           <input
             type="text"
-            placeholder="Buscar o empezar un nuevo chat"
+            placeholder="Buscar un chat"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             aria-label="Buscar contactos"
           />
+          {searchTerm && (
+            <button className="search-clear-btn" onClick={() => setSearchTerm("")}>✕</button>
+          )}
         </div>
       </div>
 
-      {/* Action to Add New Contact */}
-      <div className="whatsapp-new-chat-bar" onClick={handleAddContact}>
-        <div className="whatsapp-new-chat-icon">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-            <path d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-          </svg>
-        </div>
-        <span>Nuevo contacto</span>
+      {/* Filter Tabs Bar (WhatsApp Web Style) */}
+      <div className="whatsapp-sidebar__filters">
+        <button
+          className={`filter-pill ${filterTab === 'all' ? 'is-active' : ''}`}
+          onClick={() => setFilterTab('all')}
+        >
+          Todos
+        </button>
+        <button
+          className={`filter-pill ${filterTab === 'unread' ? 'is-active' : ''}`}
+          onClick={() => setFilterTab('unread')}
+        >
+          No leídos
+          {unreadTotal > 0 && <span className="filter-pill-badge">{unreadTotal}</span>}
+        </button>
+        <button
+          className={`filter-pill ${filterTab === 'favorites' ? 'is-active' : ''}`}
+          onClick={() => setFilterTab('favorites')}
+        >
+          Favoritos
+          {favoritesTotal > 0 && <span className="filter-pill-badge filter-pill-badge--star">★ {favoritesTotal}</span>}
+        </button>
       </div>
+
+    
+      
 
       {/* Contacts List */}
       <div className="whatsapp-contacts-list">
         {filteredContacts.length === 0 ? (
-          <div className="whatsapp-no-contacts">No se encontraron contactos</div>
+          <div className="whatsapp-no-contacts">
+            {filterTab === 'unread' ? 'No tienes mensajes sin leer' :
+             filterTab === 'favorites' ? 'No tienes contactos favoritos' :
+             'No se encontraron contactos'}
+          </div>
         ) : (
           filteredContacts.map((contact) => {
             const isActive = Number(contact_id) === contact.id;
@@ -81,32 +120,63 @@ const WhatsappSidebar = () => {
             const lastMsgObj = hasMessages ? contact.messages[contact.messages.length - 1] : null;
             const lastMsg = contact.lastMessage || (lastMsgObj ? lastMsgObj.content : "Sin mensajes");
             const lastTime = lastMsgObj?.timestamp || "12:34";
+            const unread = contact.unreadCount || 0;
 
             return (
-              <Link
-                className={`whatsapp-contact-item ${isActive ? 'is-active' : ''}`}
-                to={`/contact/${contact.id}`}
+              <div
                 key={contact.id}
+                className={`whatsapp-contact-item-wrapper ${isActive ? 'is-active' : ''}`}
               >
-                <div className="whatsapp-contact-avatar">
-                  {contact.photo ? (
-                    <img src={contact.photo} alt={contact.name} />
-                  ) : (
-                    <span>{contact.name.charAt(0).toUpperCase()}</span>
-                  )}
-                </div>
-                <div className="whatsapp-contact-details">
-                  <div className="whatsapp-contact-row">
-                    <span className="whatsapp-contact-name">{contact.name}</span>
-                    <span className="whatsapp-contact-time">{lastTime}</span>
+                <Link
+                  className="whatsapp-contact-item"
+                  to={`/contact/${contact.id}`}
+                >
+                  <div className="whatsapp-contact-avatar">
+                    {contact.photo ? (
+                      <img src={contact.photo} alt={contact.name} />
+                    ) : (
+                      <span>{contact.name.charAt(0).toUpperCase()}</span>
+                    )}
                   </div>
-                  <div className="whatsapp-contact-row">
-                    <p className={`whatsapp-contact-message ${isActive && isTyping ? 'is-typing-text' : ''}`}>
-                      {isActive && isTyping ? 'escribiendo...' : lastMsg}
-                    </p>
+                  <div className="whatsapp-contact-details">
+                    <div className="whatsapp-contact-row">
+                      <span className="whatsapp-contact-name">{contact.name}</span>
+                      <span className={`whatsapp-contact-time ${unread > 0 ? 'is-unread-time' : ''}`}>{lastTime}</span>
+                    </div>
+                    <div className="whatsapp-contact-row">
+                      <p className={`whatsapp-contact-message ${isActive && isTyping ? 'is-typing-text' : ''} ${unread > 0 ? 'is-unread-msg' : ''}`}>
+                        {isActive && isTyping ? 'escribiendo...' : lastMsg}
+                      </p>
+                      <div className="whatsapp-contact-meta">
+                        {contact.isFavorite && (
+                          <span className="favorite-star-icon" title="Contacto favorito">★</span>
+                        )}
+                        {unread > 0 && (
+                          <span className="unread-badge">{unread}</span>
+                        )}
+                      </div>
+                    </div>
                   </div>
+                </Link>
+
+                {/* Quick Item Actions (Star / Mark Read Toggle) */}
+                <div className="whatsapp-contact-quick-actions">
+                  <button
+                    className={`quick-action-btn ${contact.isFavorite ? 'is-fav' : ''}`}
+                    onClick={(e) => { e.preventDefault(); toggleFavorite(contact.id); }}
+                    title={contact.isFavorite ? "Quitar de favoritos" : "Marcar como favorito"}
+                  >
+                    ★
+                  </button>
+                  <button
+                    className={`quick-action-btn ${unread > 0 ? 'is-unread' : ''}`}
+                    onClick={(e) => { e.preventDefault(); toggleUnread(contact.id); }}
+                    title={unread > 0 ? "Marcar como leído" : "Marcar como no leído"}
+                  >
+                    ●
+                  </button>
                 </div>
-              </Link>
+              </div>
             );
           })
         )}
@@ -116,3 +186,4 @@ const WhatsappSidebar = () => {
 };
 
 export default WhatsappSidebar;
+

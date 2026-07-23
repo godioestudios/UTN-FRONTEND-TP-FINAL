@@ -21,7 +21,7 @@ function AddContactScreen() {
     return (
         <div className="whatsapp-app-container">
             <div className="whatsapp-top-stripe" />
-            <div className="whatsapp-shell">
+            <div className="whatsapp-shell is-chat-active">
                 <div className="div-left">
                     <WhatsappSidebar />
                 </div>
