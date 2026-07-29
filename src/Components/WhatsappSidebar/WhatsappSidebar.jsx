@@ -138,11 +138,14 @@ const WhatsappSidebar = () => {
                       <span>{contact.name.charAt(0).toUpperCase()}</span>
                     )}
                   </div>
-                  <div className="whatsapp-contact-details">
-                    <div className="whatsapp-contact-row">
-                      <span className="whatsapp-contact-name">{contact.name}</span>
-                      <span className={`whatsapp-contact-time ${unread > 0 ? 'is-unread-time' : ''}`}>{lastTime}</span>
-                    </div>
+                    <div className="whatsapp-contact-details">
+                        <div className="whatsapp-contact-row">
+                          <span className="whatsapp-contact-name">{contact.name}</span>
+                          <span className={`whatsapp-contact-time ${unread > 0 ? 'is-unread-time' : ''}`}>{lastTime}</span>
+                        </div>
+                        <div className="whatsapp-contact-row">
+                          <span className="whatsapp-contact-status">{contact.status || 'En línea'}</span>
+                        </div>
                     <div className="whatsapp-contact-row">
                       <p className={`whatsapp-contact-message ${isActive && isTyping ? 'is-typing-text' : ''} ${unread > 0 ? 'is-unread-msg' : ''}`}>
                         {isActive && isTyping ? 'escribiendo...' : lastMsg}

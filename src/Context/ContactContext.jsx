@@ -7,6 +7,9 @@ const server_contacts = [
     {
         id: 1,
         name: "Sofía Benítez",
+        phone: "+54 11 5555-0101",
+        whatsapp: "+54 11 5555-0101",
+        status: "En línea",
         photo: "https://i.pravatar.cc/150?u=sofia.benitez",
         unreadCount: 0,
         isFavorite: true,
@@ -27,6 +30,9 @@ const server_contacts = [
     {
         id: 2,
         name: "Mateo Espinoza",
+        phone: "+54 11 5555-0202",
+        whatsapp: "+54 11 5555-0202",
+        status: "Ocupado",
         photo: "https://i.pravatar.cc/150?u=mateo.espinoza",
         unreadCount: 2,
         isFavorite: true,
@@ -46,6 +52,9 @@ const server_contacts = [
     {
         id: 3,
         name: "Elena Rostova",
+        phone: "+54 11 5555-0303",
+        whatsapp: "+54 11 5555-0303",
+        status: "Ausente",
         photo: "https://i.pravatar.cc/150?u=elena.rostova",
         unreadCount: 0,
         isFavorite: false,
@@ -65,6 +74,9 @@ const server_contacts = [
     {
         id: 4,
         name: "Lucas Alarcón",
+        phone: "+54 11 5555-0404",
+        whatsapp: "+54 11 5555-0404",
+        status: "En línea",
         photo: "https://i.pravatar.cc/150?u=lucas.alarcon",
         unreadCount: 1,
         isFavorite: false,
@@ -83,6 +95,9 @@ const server_contacts = [
     {
         id: 5,
         name: "Camila Fernández",
+        phone: "+54 11 5555-0505",
+        whatsapp: "+54 11 5555-0505",
+        status: "Disponible",
         photo: "https://i.pravatar.cc/150?u=camila.fernandez",
         unreadCount: 3,
         isFavorite: true,
@@ -102,6 +117,9 @@ const server_contacts = [
     {
         id: 6,
         name: "Joaquín Ramírez",
+        phone: "+54 11 5555-0606",
+        whatsapp: "+54 11 5555-0606",
+        status: "En línea",
         photo: "https://i.pravatar.cc/150?u=joaquin.ramirez",
         unreadCount: 0,
         isFavorite: false,
@@ -120,6 +138,9 @@ const server_contacts = [
     {
         id: 7,
         name: "Valentina Rossi",
+        phone: "+54 11 5555-0707",
+        whatsapp: "+54 11 5555-0707",
+        status: "Ocupado",
         photo: "https://i.pravatar.cc/150?u=valentina.rossi",
         unreadCount: 0,
         isFavorite: false,
@@ -138,6 +159,9 @@ const server_contacts = [
     {
         id: 8,
         name: "Gabriel Mendonça",
+        phone: "+54 11 5555-0808",
+        whatsapp: "+54 11 5555-0808",
+        status: "Ausente",
         photo: "https://i.pravatar.cc/150?u=gabriel.mendonca",
         unreadCount: 0,
         isFavorite: false,
@@ -155,6 +179,9 @@ const server_contacts = [
     {
         id: 9,
         name: "Martina Silva",
+        phone: "+54 11 5555-0909",
+        whatsapp: "+54 11 5555-0909",
+        status: "Disponible",
         photo: "https://i.pravatar.cc/150?u=martina.silva",
         unreadCount: 2,
         isFavorite: true,
@@ -335,11 +362,14 @@ function ContactContextProvider() {
         setContacts(contacts_modified);
     }
 
-    function createContact({ name = "Nuevo contacto", photo } = {}) {
+    function createContact({ name = "Nuevo contacto", phone = "", whatsapp = "", status = "En línea", photo } = {}) {
         const nextId = contacts.length > 0 ? Math.max(...contacts.map(c => c.id)) + 1 : 1;
         const new_contact = {
             id: nextId,
             name: name,
+            phone: phone,
+            whatsapp: whatsapp,
+            status: status,
             photo: photo || `https://i.pravatar.cc/150?u=contact_${nextId}`,
             lastMessage: "",
             messages: [],

@@ -21,7 +21,7 @@ const ContactChatScreen = () => {
                         <main className="whatsapp-chat-panel whatsapp-chat-panel--empty">
                             <div className="whatsapp-chat-placeholder">
                                 <h2>Contacto no encontrado</h2>
-                                <p style={{ marginTop: 12, marginBottom: 20 }}>El contacto seleccionado no existe o fue eliminado.</p>
+                                <p className="whatsapp-chat-placeholder__description">El contacto seleccionado no existe o fue eliminado.</p>
                                 <Link to="/home" className="whatsapp-back-link">Volver a inicio</Link>
                             </div>
                         </main>

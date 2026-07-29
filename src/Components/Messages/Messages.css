@@ -51,6 +51,7 @@
     font-weight: 600;
     font-size: 1.1rem;
     flex-shrink: 0;
+    cursor: pointer;
 }
 
 .chat-window__avatar img {
@@ -62,6 +63,12 @@
 .chat-window__details {
     display: flex;
     flex-direction: column;
+}
+
+.chat-window__phone {
+    font-size: 12px;
+    color: var(--wa-text-muted);
+    line-height: 1.2;
 }
 
 .chat-window__name-row {
@@ -80,6 +87,12 @@
 .header-favorite-star {
     color: #f5c518;
     font-size: 0.95rem;
+}
+
+.chat-window__whatsapp {
+    font-size: 12px;
+    color: var(--wa-green);
+    line-height: 1.2;
 }
 
 .chat-window__status {
@@ -102,6 +115,15 @@
 .icon-btn.is-active {
     background-color: rgba(11, 20, 26, 0.12);
     color: var(--wa-green);
+}
+
+.favorite-star-icon {
+    font-size: 1.2rem;
+    color: inherit;
+}
+
+.icon-btn.is-favorite-active .favorite-star-icon {
+    color: #f5c518;
 }
 
 .chat-window__menu-wrapper {
@@ -166,6 +188,95 @@
     background: none;
     color: var(--wa-text-muted);
     cursor: pointer;
+}
+
+/* Contact Info Modal */
+.contact-info-modal {
+    text-align: center;
+    padding: 32px 24px 24px;
+}
+
+.contact-info-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.contact-info-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: var(--wa-green);
+    color: #ffffff;
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.contact-info-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.contact-info-header h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--wa-text-primary);
+    margin: 0;
+}
+
+.contact-info-status {
+    font-size: 0.9rem;
+    color: var(--wa-green);
+    font-weight: 500;
+}
+
+.contact-info-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.contact-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background-color: #f7f8fa;
+    border-radius: 8px;
+}
+
+.contact-info-label {
+    font-size: 0.85rem;
+    color: var(--wa-text-muted);
+    font-weight: 500;
+}
+
+.contact-info-value {
+    font-size: 0.95rem;
+    color: var(--wa-text-primary);
+    font-weight: 500;
+}
+
+.contact-info-close {
+    padding: 10px 24px;
+    border-radius: 8px;
+    border: none;
+    background-color: var(--wa-green);
+    color: #ffffff;
+    font-weight: 500;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.contact-info-close:hover {
+    background-color: var(--wa-green-hover);
 }
 
 /* Modal for Editing Contact */
