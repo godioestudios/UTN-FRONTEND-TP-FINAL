@@ -134,3 +134,13 @@
 .add-contact-screen__btn-save:hover {
   background-color: var(--wa-green-dark);
 }
+
+@media (max-width: 480px) {
+  .add-contact-screen__content {
+    padding: 12px;
+  }
+
+  .add-contact-screen__card {
+    padding: 20px 16px;
+  }
+}
