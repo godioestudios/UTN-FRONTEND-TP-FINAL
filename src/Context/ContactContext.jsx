@@ -199,14 +199,7 @@ const server_contacts = [
     }
 ];
 
-const autoReplyTemplates = [
-    "¡Genial! Muchas gracias por el mensaje 👍",
-    "¡Dale, impecable! Nos mantenemos en contacto.",
-    "¡Excelente! En un ratito lo reviso y te aviso.",
-    "Totalmente de acuerdo contigo 😄",
-    "¡Buenísimo, coordinamos así entonces!",
-    "Recibido, gracias por avisar 🙌"
-];
+
 
 function ContactContextProvider() {
     const [contacts, setContacts] = useState(server_contacts);
@@ -319,35 +312,7 @@ function ContactContextProvider() {
 
         setContacts(contacts_modified);
 
-        // Simulated Auto-Reply if message was sent by current user
-        if (sendByMe) {
-            setIsTyping(true);
-            setTimeout(() => {
-                const replyText = autoReplyTemplates[Math.floor(Math.random() * autoReplyTemplates.length)];
-                const replyTime = getCurrentTime();
 
-                setContacts(prevContacts => prevContacts.map(contact => {
-                    if (contact.id === currentId) {
-                        const nextId = contact.messages.length > 0 ? Math.max(...contact.messages.map(m => m.id)) + 1 : 1;
-                        const replyMessage = {
-                            id: nextId,
-                            sendByMe: false,
-                            content: replyText,
-                            image: null,
-                            timestamp: replyTime,
-                            edited: false
-                        };
-                        return {
-                            ...contact,
-                            messages: [...contact.messages, replyMessage],
-                            lastMessage: replyText
-                        };
-                    }
-                    return contact;
-                }));
-                setIsTyping(false);
-            }, 1500);
-        }
     }
 
     function deleteAllMessages() {
@@ -368,7 +333,7 @@ function ContactContextProvider() {
             id: nextId,
             name: name,
             phone: phone,
-            whatsapp: whatsapp,
+            whatsapp: whatsapp || phone,
             status: status,
             photo: photo || `https://i.pravatar.cc/150?u=contact_${nextId}`,
             lastMessage: "",
@@ -416,6 +381,43 @@ function ContactContextProvider() {
         setContacts(contacts_modified);
     }
 
+    function toggleMute(target_id) {
+        const idToToggle = Number(target_id || contact_id);
+        setContacts(prevContacts => prevContacts.map(contact => {
+            if (contact.id === idToToggle) {
+                return { ...contact, isMuted: !contact.isMuted };
+            }
+            return contact;
+        }));
+    }
+
+    function setDisappearingMessages(target_id, option) {
+        const idToUpdate = Number(target_id || contact_id);
+        setContacts(prevContacts => prevContacts.map(contact => {
+            if (contact.id === idToUpdate) {
+                return { ...contact, disappearingMessages: option };
+            }
+            return contact;
+        }));
+    }
+
+    function toggleStarMessage(message_id) {
+        if (!contact_id) return;
+        const currentId = Number(contact_id);
+        setContacts(prevContacts => prevContacts.map(contact => {
+            if (contact.id === currentId) {
+                const updatedMessages = contact.messages.map(msg => {
+                    if (msg.id === Number(message_id)) {
+                        return { ...msg, starred: !msg.starred };
+                    }
+                    return msg;
+                });
+                return { ...contact, messages: updatedMessages };
+            }
+            return contact;
+        }));
+    }
+
     const provider_values = {
         contacts,
         contact_selected,
@@ -430,7 +432,10 @@ function ContactContextProvider() {
         createContact,
         deleteContactById,
         updateContactById,
-        updateMessageById
+        updateMessageById,
+        toggleMute,
+        setDisappearingMessages,
+        toggleStarMessage
     };
 
     return (

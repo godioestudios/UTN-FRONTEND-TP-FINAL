@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import MessagesList from "./MessagesList";
 import { ContactContext } from "../../Context/ContactContext";
@@ -15,7 +15,10 @@ function Messages() {
         updateContactById,
         toggleFavorite,
         toggleUnread,
-        isTyping
+        isTyping,
+        toggleMute,
+        setDisappearingMessages,
+        toggleStarMessage
     } = useContext(ContactContext);
 
     const navigate = useNavigate();
@@ -31,7 +34,34 @@ function Messages() {
     const [newContactName, setNewContactName] = useState("");
     const [showContactInfo, setShowContactInfo] = useState(false);
 
+    // Call and Contact Info modals state
+    const [activeCall, setActiveCall] = useState(null); // 'video' | 'audio' | null
+    const [isMicMuted, setIsMicMuted] = useState(false);
+    const [isVideoOff, setIsVideoOff] = useState(false);
+    const [callTimer, setCallTimer] = useState(0);
+    const [showStarredMessagesModal, setShowStarredMessagesModal] = useState(false);
+    const [showDisappearingModal, setShowDisappearingModal] = useState(false);
+
+    useEffect(() => {
+        let interval = null;
+        if (activeCall) {
+            setCallTimer(0);
+            interval = setInterval(() => {
+                setCallTimer(prev => prev + 1);
+            }, 1000);
+        } else {
+            clearInterval(interval);
+        }
+        return () => clearInterval(interval);
+    }, [activeCall]);
+
     if (!contact_selected) return null;
+
+    function handleStartCall(type) {
+        setIsMicMuted(false);
+        setIsVideoOff(false);
+        setActiveCall(type);
+    }
 
     function handleCreateMessage(event) {
         event.preventDefault();
@@ -100,16 +130,17 @@ function Messages() {
                             <span>{contact_selected.name.charAt(0).toUpperCase()}</span>
                         )}
                     </div>
-                    <div className="chat-window__details">
+                    <div className="chat-window__details" onClick={() => setShowContactInfo(true)} style={{ cursor: 'pointer' }}>
                         <div className="chat-window__name-row">
                             <h2 className="chat-window__name">{contact_selected.name}</h2>
                             {contact_selected.isFavorite && (
                                 <span className="header-favorite-star" title="Contacto favorito">★</span>
                             )}
+                            {contact_selected.isMuted && (
+                                <span className="header-mute-icon" title="Notificaciones silenciadas">🔕</span>
+                            )}
                         </div>
-                        <span className="chat-window__phone">
-                            {contact_selected.phone}
-                        </span>
+
 
                         <span className={`chat-window__status ${isTyping ? 'is-typing' : ''}`}>
                             {isTyping ? 'escribiendo...' : (contact_selected.status || 'En línea')}
@@ -118,6 +149,28 @@ function Messages() {
                 </div>
 
                 <div className="chat-window__actions">
+                    {/* Botón Videollamada */}
+                    <button
+                        className="icon-btn"
+                        onClick={() => handleStartCall('video')}
+                        title="Videollamada"
+                    >
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" />
+                        </svg>
+                    </button>
+
+                    {/* Botón Llamada de voz */}
+                    <button
+                        className="icon-btn"
+                        onClick={() => handleStartCall('audio')}
+                        title="Llamada de voz"
+                    >
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                            <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-2.2 2.2a15.053 15.053 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z" />
+                        </svg>
+                    </button>
+
                     <button
                         className={`icon-btn ${contact_selected.isFavorite ? 'is-favorite-active' : ''}`}
                         onClick={() => toggleFavorite(contact_selected.id)}
@@ -127,6 +180,7 @@ function Messages() {
                             {contact_selected.isFavorite ? '★' : '☆'}
                         </span>
                     </button>
+
                     <button
                         className={`icon-btn ${showSearch ? 'is-active' : ''}`}
                         onClick={() => setShowSearch(!showSearch)}
@@ -137,6 +191,7 @@ function Messages() {
                             <path d="M21 21l-4.35-4.35" />
                         </svg>
                     </button>
+
                     <div className="chat-window__menu-wrapper">
                         <button className="icon-btn" onClick={() => setShowMenu(!showMenu)} title="Opciones">
                             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
@@ -145,6 +200,9 @@ function Messages() {
                         </button>
                         {showMenu && (
                             <div className="chat-window__dropdown">
+                                <button onClick={() => { setShowContactInfo(true); setShowMenu(false); }}>
+                                    ℹ️ Info. del contacto
+                                </button>
                                 <button onClick={() => { toggleFavorite(contact_selected.id); setShowMenu(false); }}>
                                     {contact_selected.isFavorite ? '⭐ Quitar de favoritos' : '⭐ Marcar como favorito'}
                                 </button>
@@ -166,6 +224,59 @@ function Messages() {
                 </div>
             </header>
 
+            {/* Call Overlay Window */}
+            {activeCall && (
+                <div className="call-overlay">
+                    <div className="call-container">
+                        <div className="call-avatar-wrapper">
+                            {contact_selected.photo ? (
+                                <img src={contact_selected.photo} alt={contact_selected.name} className="call-avatar" />
+                            ) : (
+                                <div className="call-avatar-placeholder">{contact_selected.name.charAt(0).toUpperCase()}</div>
+                            )}
+                            <div className="call-pulse-ring" />
+                        </div>
+                        <h3 className="call-user-name">{contact_selected.name}</h3>
+                        <p className="call-status">
+                            {activeCall === 'video' ? '📹 Videollamada en curso' : '📞 Llamada de voz en curso'} • 00:{callTimer < 10 ? `0${callTimer}` : callTimer}
+                        </p>
+                        <div className="call-actions">
+                            <button
+                                className={`call-btn ${isMicMuted ? 'is-disabled' : ''}`}
+                                onClick={() => setIsMicMuted(!isMicMuted)}
+                                title={isMicMuted ? "Activar micrófono" : "Silenciar micrófono"}
+                            >
+                                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                                    <path d={isMicMuted ? "M19 11h-1.7c0 .74-.16 1.43-.43 2.05l1.23 1.23c.56-.98.9-2.09.9-3.28zm-4.02.17l2.54 2.54c.3-.82.48-1.7.48-2.71h-2a4.996 4.996 0 0 0-1.02.17zM12 4c1.66 0 3 1.34 3 3v4c0 .35-.07.68-.18 1l2.07 2.07c.7-.92 1.11-2.07 1.11-3.32V7c0-3.31-2.69-6-6-6-2.76 0-5.08 1.87-5.77 4.41l2.06 2.06c.38-2.02 2.15-3.47 4.21-3.47zM4.27 3L3 4.27l4.19 4.19C7.07 8.81 7 9.15 7 9.5V11c0 2.76 2.24 5 5 5 1.05 0 2.01-.33 2.82-.89l3.41 3.41L19.5 17.25 4.27 3zM12 14c-1.66 0-3-1.34-3-3V9.5c0-.1.02-.2.04-.3l3.26 3.26c-.1.02-.2.04-.3.04z" : "M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.49 6-3.31 6-6.72h-1.7z"} />
+                                </svg>
+                            </button>
+
+                            {activeCall === 'video' && (
+                                <button
+                                    className={`call-btn ${isVideoOff ? 'is-disabled' : ''}`}
+                                    onClick={() => setIsVideoOff(!isVideoOff)}
+                                    title={isVideoOff ? "Activar cámara" : "Desactivar cámara"}
+                                >
+                                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+                                        <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" />
+                                    </svg>
+                                </button>
+                            )}
+
+                            <button
+                                className="call-btn call-btn--end"
+                                onClick={() => setActiveCall(null)}
+                                title="Finalizar llamada"
+                            >
+                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+                                    <path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1c0 .39-.23.74-.56.9-.98.49-1.87 1.12-2.66 1.85-.18.18-.43.28-.7.28-.28 0-.53-.11-.71-.29L.29 13.08c-.18-.17-.29-.42-.29-.7 0-.28.11-.53.29-.71C3.34 8.61 7.46 7 12 7s8.66 1.61 11.71 4.67c.18.18.29.43.29.71 0 .28-.11.53-.29.71l-2.48 2.48c-.18.18-.43.29-.71.29-.27 0-.52-.11-.7-.28-.79-.74-1.69-1.36-2.67-1.85-.33-.16-.56-.5-.56-.9v-3.1C15.15 9.25 13.6 9 12 9z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+
             {/* In-Chat Search Bar */}
             {showSearch && (
                 <div className="chat-window__search-bar">
@@ -175,7 +286,7 @@ function Messages() {
                     </svg>
                     <input
                         type="text"
-                        placeholder="Buscar mensajes..."
+                        placeholder="Buscar mensajes en este chat..."
                         value={chatSearchQuery}
                         onChange={(e) => setChatSearchQuery(e.target.value)}
                         autoFocus
@@ -186,7 +297,7 @@ function Messages() {
                 </div>
             )}
 
-            {/* Contact Info Modal Popup */}
+            {/* Contact Info Modal */}
             {showContactInfo && (
                 <div className="modal-overlay" onClick={() => setShowContactInfo(false)}>
                     <div className="modal-content contact-info-modal" onClick={e => e.stopPropagation()}>
@@ -200,16 +311,155 @@ function Messages() {
                             </div>
                             <h2>{contact_selected.name}</h2>
                             <span className="contact-info-status">{contact_selected.status || 'En línea'}</span>
+                            <span className="contact-info-phone">{contact_selected.phone}</span>
                         </div>
-                        <div className="contact-info-body">
-                            {contact_selected.phone && (
-                                <div className="contact-info-row">
-                                    <span className="contact-info-label">Teléfono</span>
-                                    <span className="contact-info-value">{contact_selected.phone}</span>
+
+                        {/* Botones de acción rápida en info de contacto: Videollamada, Llamar, Buscar */}
+                        <div className="contact-info-quick-actions">
+                            <button
+                                className="contact-info-action-btn"
+                                onClick={() => { setShowContactInfo(false); handleStartCall('video'); }}
+                                title="Videollamada"
+                            >
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                    <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z" />
+                                </svg>
+                                <span>Videollamada</span>
+                            </button>
+
+                            <button
+                                className="contact-info-action-btn"
+                                onClick={() => { setShowContactInfo(false); handleStartCall('audio'); }}
+                                title="Llamar"
+                            >
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                    <path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-2.2 2.2a15.053 15.053 0 0 1-6.59-6.59l2.2-2.21a.96.96 0 0 0 .25-1A11.36 11.36 0 0 1 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1z" />
+                                </svg>
+                                <span>Llamar</span>
+                            </button>
+
+                            <button
+                                className="contact-info-action-btn"
+                                onClick={() => { setShowContactInfo(false); setShowSearch(true); }}
+                                title="Buscar"
+                            >
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2">
+                                    <circle cx="11" cy="11" r="7" />
+                                    <path d="M21 21l-4.35-4.35" />
+                                </svg>
+                                <span>Buscar</span>
+                            </button>
+                        </div>
+
+                        {/* Opciones adicionales: Silenciar notificaciones, Mensajes destacados, Mensajes temporales */}
+                        <div className="contact-info-sections">
+                            <div className="contact-info-item" onClick={() => toggleMute(contact_selected.id)}>
+                                <div className="contact-info-item__left">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                        <path d="M20 18.69L4.31 3 3 4.31 5.8 7.11C5.3 8.01 5 9.07 5 10.2v4.8L3 17v1h13.18l2.51 2.51 1.31-1.31zM7 15v-4.8c0-.6.18-1.16.48-1.63L14.7 15H7zm5 6c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6.3-4.11L19 16.2V10.2c0-3.07-1.63-5.64-4.5-6.32V3.25C14.5 2.56 13.94 2 13.25 2S12 2.56 12 3.25v.63c-.47.11-.92.27-1.34.48l1.49 1.49c.35-.07.71-.1 1.1-.1 2.21 0 4 1.79 4 4v4.56l1.05 1.05z" />
+                                    </svg>
+                                    <div className="contact-info-item__text">
+                                        <span>Silenciar notificaciones</span>
+                                        <small>{contact_selected.isMuted ? "Silenciado" : "Notificaciones activas"}</small>
+                                    </div>
                                 </div>
+                                <label className="toggle-switch" onClick={e => e.stopPropagation()}>
+                                    <input
+                                        type="checkbox"
+                                        checked={Boolean(contact_selected.isMuted)}
+                                        onChange={() => toggleMute(contact_selected.id)}
+                                    />
+                                    <span className="toggle-slider" />
+                                </label>
+                            </div>
+
+                            <div className="contact-info-item" onClick={() => { setShowContactInfo(false); setShowStarredMessagesModal(true); }}>
+                                <div className="contact-info-item__left">
+                                    <span className="info-icon-star">★</span>
+                                    <div className="contact-info-item__text">
+                                        <span>Mensajes destacados</span>
+                                        <small>
+                                            {(contact_selected.messages || []).filter(m => m.starred).length} destacados
+                                        </small>
+                                    </div>
+                                </div>
+                                <span className="chevron-right">›</span>
+                            </div>
+
+                            <div className="contact-info-item" onClick={() => { setShowContactInfo(false); setShowDisappearingModal(true); }}>
+                                <div className="contact-info-item__left">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.5-13H11v6l5.2 3.1.8-1.3-4.5-2.7V7z" />
+                                    </svg>
+                                    <div className="contact-info-item__text">
+                                        <span>Mensajes temporales</span>
+                                        <small>{contact_selected.disappearingMessages || "Desactivados"}</small>
+                                    </div>
+                                </div>
+                                <span className="chevron-right">›</span>
+                            </div>
+                        </div>
+
+                        <button className="contact-info-close" onClick={() => setShowContactInfo(false)}>Cerrar</button>
+                    </div>
+                </div>
+            )}
+
+            {/* Modal Mensajes Destacados */}
+            {showStarredMessagesModal && (
+                <div className="modal-overlay" onClick={() => setShowStarredMessagesModal(false)}>
+                    <div className="modal-content starred-modal" onClick={e => e.stopPropagation()}>
+                        <div className="starred-modal-header">
+                            <h3>⭐ Mensajes destacados</h3>
+                            <button className="close-modal-btn" onClick={() => setShowStarredMessagesModal(false)}>✕</button>
+                        </div>
+                        <div className="starred-modal-body">
+                            {(contact_selected.messages || []).filter(m => m.starred).length === 0 ? (
+                                <p className="starred-empty">No hay mensajes destacados en este chat.</p>
+                            ) : (
+                                (contact_selected.messages || []).filter(m => m.starred).map(msg => (
+                                    <div key={msg.id} className="starred-message-card">
+                                        <div className="starred-message-header">
+                                            <span className="starred-sender">{msg.sendByMe ? 'Tú' : contact_selected.name}</span>
+                                            <span className="starred-time">{msg.timestamp}</span>
+                                        </div>
+                                        <p className="starred-text">{msg.content}</p>
+                                        <button className="starred-unstar-btn" onClick={() => toggleStarMessage(msg.id)}>
+                                            Quitar destacado
+                                        </button>
+                                    </div>
+                                ))
                             )}
                         </div>
-                        <button className="contact-info-close" onClick={() => setShowContactInfo(false)}>Cerrar</button>
+                    </div>
+                </div>
+            )}
+
+            {/* Modal Mensajes Temporales */}
+            {showDisappearingModal && (
+                <div className="modal-overlay" onClick={() => setShowDisappearingModal(false)}>
+                    <div className="modal-content disappearing-modal" onClick={e => e.stopPropagation()}>
+                        <h3>⏱ Mensajes temporales</h3>
+                        <p className="disappearing-desc">Para mayor privacidad, los nuevos mensajes desaparecerán de este chat después de la duración seleccionada.</p>
+                        <div className="disappearing-options">
+                            {["Desactivados", "24 horas", "7 días", "90 días"].map(opt => (
+                                <label key={opt} className="disappearing-option-row">
+                                    <span>{opt}</span>
+                                    <input
+                                        type="radio"
+                                        name="disappearing"
+                                        checked={(contact_selected.disappearingMessages || "Desactivados") === opt}
+                                        onChange={() => {
+                                            setDisappearingMessages(contact_selected.id, opt);
+                                            setShowDisappearingModal(false);
+                                        }}
+                                    />
+                                </label>
+                            ))}
+                        </div>
+                        <div className="modal-actions">
+                            <button type="button" onClick={() => setShowDisappearingModal(false)}>Cerrar</button>
+                        </div>
                     </div>
                 </div>
             )}

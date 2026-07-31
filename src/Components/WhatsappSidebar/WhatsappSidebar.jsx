@@ -1,18 +1,13 @@
 import React, { useContext, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { ContactContext } from "../../Context/ContactContext";
 import './WhatsappSidebar.css';
 
 const WhatsappSidebar = () => {
   const { contacts, isTyping, toggleFavorite, toggleUnread } = useContext(ContactContext);
   const { contact_id } = useParams();
-  const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
   const [filterTab, setFilterTab] = useState("all"); // "all" | "unread" | "favorites"
-
-  function handleAddContact() {
-    navigate('/contact/new');
-  }
 
   const unreadTotal = contacts ? contacts.reduce((acc, c) => acc + (c.unreadCount > 0 ? 1 : 0), 0) : 0;
   const favoritesTotal = contacts ? contacts.filter(c => c.isFavorite).length : 0;
@@ -45,11 +40,11 @@ const WhatsappSidebar = () => {
           <span className="whatsapp-sidebar__title">WhatsApp</span>
         </Link>
         <div className="whatsapp-sidebar__actions">
-          <button className="icon-btn" onClick={handleAddContact} title="Nuevo contacto">
+          <Link to="/contact/new" className="icon-btn" title="Nuevo contacto">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
               <path d="M19 11h-6V5a1 1 0 0 0-2 0v6H5a1 1 0 0 0 0 2h6v6a1 1 0 0 0 2 0v-6h6a1 1 0 0 0 0-2z"/>
             </svg>
-          </button>
+          </Link>
           <button className="icon-btn" title="Menú de opciones">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
               <path d="M12 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>

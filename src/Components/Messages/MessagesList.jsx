@@ -2,7 +2,7 @@ import React, { useContext, useState } from "react";
 import { ContactContext } from "../../Context/ContactContext";
 
 function MessagesList({ searchQuery = "" }) {
-    const { contact_selected, deleteMessageById, updateMessageById } = useContext(ContactContext);
+    const { contact_selected, deleteMessageById, updateMessageById, toggleStarMessage } = useContext(ContactContext);
 
     const [editingId, setEditingId] = useState(null);
     const [editText, setEditText] = useState("");
@@ -85,6 +85,9 @@ function MessagesList({ searchQuery = "" }) {
                                 )}
 
                                 <div className="message__footer">
+                                    {message.starred && (
+                                        <span className="message__starred-icon" title="Mensaje destacado">★</span>
+                                    )}
                                     {message.edited && <span className="message__edited-tag">(editado)</span>}
                                     <span className="message__time">{message.timestamp || "12:35"}</span>
                                     {isMe && (
@@ -97,6 +100,9 @@ function MessagesList({ searchQuery = "" }) {
 
                                     {!isEditing && (
                                         <div className="message__bubble-actions">
+                                            <button className={`message__action-btn ${message.starred ? 'is-starred' : ''}`} onClick={() => toggleStarMessage(message.id)} title={message.starred ? "Quitar destacado" : "Destacar mensaje"}>
+                                                ★
+                                            </button>
                                             <button className="message__action-btn" onClick={() => handleStartEdit(message)} title="Editar mensaje">
                                                 <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor">
                                                     <path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/>

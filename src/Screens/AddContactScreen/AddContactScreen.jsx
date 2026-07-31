@@ -1,5 +1,5 @@
 import React, { useState, useContext } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { ContactContext } from '../../Context/ContactContext';
 import WhatsappSidebar from '../../Components/WhatsappSidebar/WhatsappSidebar';
 import '../HomeScreen/HomeScreen.css';
@@ -7,22 +7,24 @@ import './AddContactScreen.css';
 
 function AddContactScreen() {
     const { createContact } = useContext(ContactContext);
-    const navigate = useNavigate();
     const [name, setName] = useState('');
     const [phone, setPhone] = useState('');
-    const [whatsapp, setWhatsapp] = useState('');
     const [status, setStatus] = useState('En línea');
+    const [createdId, setCreatedId] = useState(null);
 
     function handleSubmit(e) {
         e.preventDefault();
         const payload = {
             name: name.trim() || 'Nuevo contacto',
             phone: phone.trim(),
-            whatsapp: whatsapp.trim(),
             status: status
         };
         const newId = createContact(payload);
-        if (newId) navigate(`/contact/${newId}`);
+        if (newId) setCreatedId(newId);
+    }
+
+    if (createdId) {
+        return <Navigate to={`/contact/${createdId}`} />;
     }
 
     return (
@@ -84,18 +86,6 @@ function AddContactScreen() {
                                         />
                                     </div>
 
-                                    <div className="add-contact-screen__field">
-                                        <label className="add-contact-screen__label">
-                                            WhatsApp
-                                        </label>
-                                        <input
-                                            type="tel"
-                                            value={whatsapp}
-                                            onChange={e => setWhatsapp(e.target.value)}
-                                            placeholder="Ej. +54 11 5555-1234"
-                                            className="add-contact-screen__input"
-                                        />
-                                    </div>
 
                                     <div className="add-contact-screen__field">
                                         <label className="add-contact-screen__label">
@@ -114,13 +104,12 @@ function AddContactScreen() {
                                     </div>
 
                                     <div className="add-contact-screen__actions">
-                                        <button
-                                            type="button"
-                                            onClick={() => navigate('/home')}
+                                        <Link
+                                            to="/home"
                                             className="add-contact-screen__btn-cancel"
                                         >
                                             Cancelar
-                                        </button>
+                                        </Link>
                                         <button
                                             type="submit"
                                             className="add-contact-screen__btn-save"

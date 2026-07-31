@@ -689,3 +689,402 @@
     }
 }
 
+/* Call Overlay */
+.call-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #111b21 0%, #0b141a 100%);
+    z-index: 150;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.98); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.call-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+    padding: 32px;
+}
+
+.call-avatar-wrapper {
+    position: relative;
+    width: 100px;
+    height: 100px;
+    margin-bottom: 20px;
+}
+
+.call-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.call-avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: var(--wa-green);
+    display: grid;
+    place-items: center;
+    font-size: 2.5rem;
+    font-weight: 600;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.call-pulse-ring {
+    position: absolute;
+    inset: -12px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 168, 132, 0.4);
+    animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+@keyframes pulseRing {
+    0% { transform: scale(0.85); opacity: 1; }
+    100% { transform: scale(1.4); opacity: 0; }
+}
+
+.call-user-name {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #f0f2f5;
+}
+
+.call-status {
+    font-size: 0.95rem;
+    color: #00a884;
+    font-weight: 500;
+    margin-bottom: 32px;
+}
+
+.call-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.call-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border: none;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.call-btn:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+    transform: scale(1.05);
+}
+
+.call-btn.is-disabled {
+    background-color: #ea4335;
+}
+
+.call-btn--end {
+    background-color: #ea4335;
+}
+
+.call-btn--end:hover {
+    background-color: #d93025;
+    transform: scale(1.08);
+}
+
+/* Header Mute Icon */
+.header-mute-icon {
+    font-size: 0.9rem;
+    margin-left: 4px;
+}
+
+/* Contact Info Quick Actions */
+.contact-info-quick-actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+.contact-info-action-btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 8px;
+    border-radius: 10px;
+    border: 1px solid var(--wa-border);
+    background-color: #f7f8fa;
+    color: var(--wa-green);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.contact-info-action-btn:hover {
+    background-color: #e9edef;
+    transform: translateY(-1px);
+}
+
+.contact-info-action-btn span {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--wa-text-primary);
+}
+
+.contact-info-phone {
+    font-size: 0.85rem;
+    color: var(--wa-text-muted);
+}
+
+/* Contact Info Sections List */
+.contact-info-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.contact-info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    background-color: #f7f8fa;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.contact-info-item:hover {
+    background-color: #eaedef;
+}
+
+.contact-info-item__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--wa-text-muted);
+}
+
+.contact-info-item__text {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-info-item__text span {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--wa-text-primary);
+}
+
+.contact-info-item__text small {
+    font-size: 0.78rem;
+    color: var(--wa-text-muted);
+}
+
+.info-icon-star {
+    font-size: 1.2rem;
+    color: #f5c518;
+}
+
+.chevron-right {
+    font-size: 1.3rem;
+    color: var(--wa-text-muted);
+    font-weight: 300;
+}
+
+/* Toggle Switch */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 42px;
+    height: 24px;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #ccc;
+    transition: .3s;
+    border-radius: 24px;
+}
+
+.toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .3s;
+    border-radius: 50%;
+}
+
+input:checked + .toggle-slider {
+    background-color: var(--wa-green);
+}
+
+input:checked + .toggle-slider:before {
+    transform: translateX(18px);
+}
+
+/* Starred Messages Modal */
+.starred-modal {
+    max-width: 420px;
+}
+
+.starred-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--wa-border);
+    padding-bottom: 10px;
+}
+
+.starred-modal-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.close-modal-btn {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: var(--wa-text-muted);
+    cursor: pointer;
+}
+
+.starred-modal-body {
+    max-height: 320px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.starred-empty {
+    text-align: center;
+    color: var(--wa-text-muted);
+    font-size: 0.9rem;
+    padding: 24px 0;
+}
+
+.starred-message-card {
+    background-color: #f7f8fa;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border-left: 4px solid #f5c518;
+}
+
+.starred-message-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+}
+
+.starred-sender {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--wa-green);
+}
+
+.starred-time {
+    font-size: 0.75rem;
+    color: var(--wa-text-muted);
+}
+
+.starred-text {
+    margin: 0 0 8px 0;
+    font-size: 0.9rem;
+    color: var(--wa-text-primary);
+}
+
+.starred-unstar-btn {
+    background: none;
+    border: none;
+    color: #ea4335;
+    font-size: 0.75rem;
+    cursor: pointer;
+    padding: 0;
+}
+
+.message__starred-icon {
+    color: #f5c518;
+    font-size: 0.85rem;
+    margin-right: 2px;
+}
+
+.message__action-btn.is-starred {
+    color: #f5c518;
+}
+
+/* Disappearing Messages Modal */
+.disappearing-modal {
+    max-width: 380px;
+}
+
+.disappearing-desc {
+    font-size: 0.88rem;
+    color: var(--wa-text-muted);
+    margin-bottom: 16px;
+    line-height: 1.4;
+}
+
+.disappearing-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.disappearing-option-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    background-color: #f7f8fa;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.disappearing-option-row input {
+    accent-color: var(--wa-green);
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+
+
